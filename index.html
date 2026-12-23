@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pakar Penentuan Jurusan - SMA/SMK Perguruan Cikini</title>
+  <link rel="stylesheet" href="pakar.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Sistem Pakar Penentuan Jurusan</h1>
+        <p>SMA/SMK Perguruan Cikini • Metode Forward Chaining</p>
+      </div>
+      <button id="btnOpenRules" class="btn btn-outline" type="button">
+        Basis Pengetahuan (Rule Base)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="formSection" class="card">
+      <h2>Data Siswa & Kuesioner Gejala</h2>
+      <div class="grid-2">
+        <label>
+          Nama Lengkap
+          <input id="studentName" type="text" placeholder="Contoh: Sultan" />
+        </label>
+        <label>
+          Kelas
+          <input id="studentClass" type="text" placeholder="Contoh: XII SMA IPA" />
+        </label>
+      </div>
+
+      <div id="categoryFilters" class="filters"></div>
+      <div id="symptomList" class="symptom-grid"></div>
+
+      <div class="actions">
+        <button id="btnAnalyze" class="btn btn-primary" type="button">
+          Proses Forward Chaining
+        </button>
+        <button id="btnResetForm" class="btn btn-light" type="button">
+          Bersihkan Pilihan
+        </button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="card hidden">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Hasil Analisis Konsultasi</p>
+          <h2 id="resultStudent">-</h2>
+          <p id="resultMeta" class="muted">-</p>
+        </div>
+        <div class="actions no-print">
+          <button id="btnPrint" class="btn btn-primary" type="button">
+            Cetak Hasil Konsultasi
+          </button>
+          <button id="btnRestart" class="btn btn-light" type="button">
+            Ulangi Konsultasi
+          </button>
+        </div>
+      </div>
+
+      <div id="mainRecommendation" class="hero-result"></div>
+
+      <h3>Alternatif Jurusan Lainnya</h3>
+      <div id="alternativesGrid" class="grid-3"></div>
+
+      <h3>Trace Inferensi Forward Chaining</h3>
+      <ul id="traceList" class="trace-list"></ul>
+    </section>
+  </main>
+
+  <div id="rulesModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Basis Pengetahuan (IF-THEN Rules)</h3>
+        <button id="btnCloseRules" class="btn btn-light" type="button">Tutup</button>
+      </div>
+      <div id="rulesContent"></div>
+    </div>
+  </div>
+
+  <script src="jurusan.js"></script>
+</body>
+</html>
